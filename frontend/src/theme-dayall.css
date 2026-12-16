@@ -1,0 +1,316 @@
+/* PDFall — © 2026 Dayall. Todos os direitos reservados. */
+/* ════════════════════════════════════════════════════════════════════════
+   Identidade Dayall (a mesma do site dayall.com.br) aplicada à ferramenta.
+   Preto profundo, vermelho Dayall, Space Grotesk nos títulos, DM Sans no
+   texto, Instrument Serif itálico como acento. Movimento com a curva "expo"
+   do site: entra rápido e assenta devagar; molas só em toques.
+   Camada FINAL: só aparência — nenhuma estrutura ou lógica muda.
+   ════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --red:    #C8001B;
+  --red-h:  #A80017;
+  --red-ink: #FF3B50;                 /* vermelho para TEXTO pequeno sobre o escuro */
+  --red-a:  rgba(200, 0, 27, .16);
+  --red-b:  rgba(200, 0, 27, .07);
+  --bg:      #0A0A0A;
+  --panel:   #101011;
+  --panel-2: #161618;
+  --panel-3: #1F1F22;
+  --line:    rgba(255, 255, 255, .08);
+  --line-h:  rgba(255, 255, 255, .16);
+  --text:    #F5F5F5;
+  --muted:   rgba(245, 245, 245, .62);
+  --muted-2: rgba(245, 245, 245, .42);
+  --ui-font:      'DM Sans Variable', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --display-font: 'Space Grotesk Variable', var(--ui-font);
+  --serif-font:   'Instrument Serif', Georgia, serif;
+  --expo:   cubic-bezier(.16, 1, .3, 1);
+  --quart:  cubic-bezier(.25, 1, .5, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --glass:  rgba(16, 16, 17, .72);
+}
+[data-theme="light"] {
+  --red-ink: #C8001B;
+  --bg:      #FAFAFA;
+  --panel:   #FFFFFF;
+  --panel-2: #F4F4F4;
+  --panel-3: #EAEAEA;
+  --line:    rgba(0, 0, 0, .08);
+  --line-h:  rgba(0, 0, 0, .16);
+  --text:    #181818;
+  --muted:   rgba(24, 24, 24, .62);
+  --muted-2: rgba(24, 24, 24, .45);
+  --glass:   rgba(255, 255, 255, .78);
+}
+#root { font-family: var(--ui-font); font-size: 13.5px; letter-spacing: -.003em; }
+#root ::selection { background: var(--red); color: #fff; }
+#root :focus-visible { outline: 2px solid var(--red-ink); outline-offset: 2px; }
+#root ::-webkit-scrollbar { width: 10px; height: 10px; }
+#root ::-webkit-scrollbar-thumb { background: var(--line-h); border-radius: 99px; border: 3px solid transparent; background-clip: padding-box; }
+#root ::-webkit-scrollbar-thumb:hover { background-color: var(--muted-2); }
+#root ::-webkit-scrollbar-track { background: transparent; }
+
+/* ── Topo: vidro, logo em Space Grotesk ─────────────────────────────────── */
+header {
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid var(--line);
+  position: relative; z-index: 30;
+}
+.logo-name { font-family: var(--display-font); font-weight: 700; letter-spacing: -.04em; }
+.logo-name span { color: var(--red-ink); }
+.logo-sub { font-family: var(--ui-font); letter-spacing: .3em; font-size: 10px; }
+@keyframes dv-drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+header .logo { animation: dv-drop .7s var(--expo) both; }
+header .header-right > * { animation: dv-drop .7s var(--expo) both; }
+header .header-right > *:nth-child(2) { animation-delay: .05s; }
+header .header-right > *:nth-child(3) { animation-delay: .1s; }
+header .header-right > *:nth-child(4) { animation-delay: .15s; }
+header .header-right > *:nth-child(5) { animation-delay: .2s; }
+header .header-right > *:nth-child(6) { animation-delay: .25s; }
+header .header-right > *:nth-child(n+7) { animation-delay: .3s; }
+
+/* Botões redondos do topo (tema, ajuda, ajustes): como os do site */
+.settings-btn, .theme-toggle {
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line);
+  transition: color .25s, border-color .25s, background .25s, transform .35s var(--spring);
+}
+[data-theme="light"] .settings-btn, [data-theme="light"] .theme-toggle { background: rgba(0, 0, 0, .03); }
+.settings-btn:hover, .theme-toggle:hover {
+  color: var(--red-ink); border-color: rgba(200, 0, 27, .45); background: var(--red-b);
+  transform: scale(1.08);
+}
+.theme-toggle:hover { transform: rotate(25deg) scale(1.08); }
+.settings-btn:active, .theme-toggle:active { transform: scale(.94); }
+
+.auto-manage-btn, .acct-login-btn {
+  border-radius: 999px !important;
+  transition: border-color .25s, color .25s, transform .35s var(--spring), box-shadow .3s, background .25s;
+}
+.auto-manage-btn:hover, .acct-login-btn:hover {
+  border-color: rgba(200, 0, 27, .5); color: var(--text);
+  transform: translateY(-1px); box-shadow: 0 4px 20px rgba(200, 0, 27, .18);
+}
+.auto-manage-btn:active, .acct-login-btn:active { transform: scale(.96); }
+
+/* Seletor Um clique / Ferramentas: pílula com indicador que DESLIZA */
+.mode-seg {
+  position: relative; display: grid !important; grid-template-columns: 1fr 1fr;
+  border-radius: 999px !important; padding: 3px !important; isolation: isolate;
+}
+.mode-seg::before {
+  content: ''; position: absolute; z-index: -1; top: 3px; bottom: 3px; left: 3px;
+  width: calc(50% - 3px); border-radius: 999px; background: var(--red);
+  box-shadow: 0 4px 18px rgba(200, 0, 27, .45);
+  transition: transform .55s var(--expo);
+}
+.mode-seg:has(.mode-seg-btn:nth-child(2).active)::before { transform: translateX(100%); }
+.mode-seg-btn { border-radius: 999px !important; background: none !important; box-shadow: none !important; justify-content: center; transition: color .3s; }
+.mode-seg-btn.active { color: #fff !important; }
+
+/* ── Abas de arquivos: pílulas que entram com mola ──────────────────────── */
+@keyframes dv-tab-in { from { opacity: 0; transform: translateY(6px) scale(.92); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.doc-tab {
+  animation: dv-tab-in .5s var(--spring) both;
+  transition: background .25s, color .25s, border-color .25s;
+}
+.doc-tab.active { box-shadow: inset 0 -2px 0 var(--red); }
+.doc-tab-add, .doc-tab-download { transition: color .25s, transform .35s var(--spring), background .25s; }
+.doc-tab-add:hover { transform: rotate(90deg); color: var(--red-ink); }
+.doc-tab-download:hover { color: var(--red-ink); }
+.doc-tab-download:hover svg { animation: dv-nudge .6s var(--expo); }
+@keyframes dv-nudge { 40% { transform: translateY(3px); } }
+
+/* ── Abas das ferramentas: sublinhado que cresce da esquerda ────────────── */
+.tab-btn {
+  position: relative; border-bottom-color: transparent !important;
+  font-family: var(--ui-font); font-weight: 500; filter: none !important;
+  transition: color .3s var(--expo);
+}
+.tab-btn::after {
+  content: ''; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px;
+  background: var(--red); border-radius: 2px;
+  transform: scaleX(0); transform-origin: left; transition: transform .45s var(--expo);
+}
+.tab-btn:hover::after { transform: scaleX(.35); }
+.tab-btn.active::after { transform: scaleX(1); box-shadow: 0 0 12px rgba(200, 0, 27, .6); }
+.tab-btn.active svg { color: var(--red-ink); }
+.tab-btn svg { transition: transform .35s var(--spring), opacity .25s; }
+.tab-btn:hover svg { transform: translateY(-1px) scale(1.08); }
+
+/* ── Painel: títulos como os "tags" do site e entrada em cascata ───────── */
+.panel-section-title {
+  font-family: var(--ui-font) !important; text-transform: uppercase;
+  font-size: 10.5px !important; font-weight: 600 !important; letter-spacing: .28em !important;
+  color: var(--red-ink) !important; padding-left: 0 !important;
+}
+.panel-section-title::before { display: none !important; }
+.modal h2, .modal > h3, .bug-head h3, .automations-modal h2 {
+  font-family: var(--display-font) !important; text-transform: none !important;
+  font-weight: 700 !important; letter-spacing: -.03em !important;
+}
+
+@keyframes dv-rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.panel-content > * { animation: dv-rise .6s var(--expo) both; }
+.panel-content > *:nth-child(2) { animation-delay: .04s; }
+.panel-content > *:nth-child(3) { animation-delay: .08s; }
+.panel-content > *:nth-child(4) { animation-delay: .12s; }
+.panel-content > *:nth-child(5) { animation-delay: .16s; }
+.panel-content > *:nth-child(6) { animation-delay: .2s; }
+.panel-content > *:nth-child(7) { animation-delay: .24s; }
+.panel-content > *:nth-child(n+8) { animation-delay: .28s; }
+
+/* ── Controles ──────────────────────────────────────────────────────────── */
+.btn {
+  border-radius: 10px;
+  transition: background-color .25s, border-color .25s, color .25s, transform .35s var(--spring), box-shadow .3s;
+}
+.btn:hover:not(:disabled) { border-color: var(--line-h); transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: scale(.97); }
+
+/* Botão de gerar: vermelho Dayall com brilho que atravessa e sombra quente */
+.btn.primary, .btn-primary {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--red) !important; border-color: var(--red) !important;
+  font-family: var(--display-font); font-weight: 600; letter-spacing: -.01em;
+  transition: transform .35s var(--spring), box-shadow .35s, background-color .25s !important;
+}
+.btn.primary::before, .btn-primary::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .28) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .8s var(--expo);
+}
+.btn.primary:hover:not(:disabled), .btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px); box-shadow: 0 10px 30px rgba(200, 0, 27, .45), 0 2px 8px rgba(200, 0, 27, .3) !important;
+}
+.btn.primary:hover:not(:disabled)::before, .btn-primary:hover:not(:disabled)::before { transform: translateX(120%); }
+.btn.primary:active:not(:disabled), .btn-primary:active:not(:disabled) { transform: scale(.97); }
+.btn-primary:disabled { background: var(--panel-3) !important; border-color: var(--panel-3) !important; box-shadow: none !important; }
+
+
+/* Grupos segmentados (Automática / Escolher, Grampo / Lombada…) */
+.imp-rot-btn, .nup-preset-btn { transition: background-color .25s, color .25s, box-shadow .3s, transform .35s var(--spring); }
+.imp-rot-btn:active, .nup-preset-btn:active { transform: scale(.96); }
+.imp-rot-btn.active, .nup-preset-btn.active { box-shadow: inset 0 0 0 1px rgba(200, 0, 27, .55), 0 4px 14px rgba(200, 0, 27, .14) !important; }
+
+/* Campos: foco com brilho vermelho, como o formulário do site */
+#root input[type="number"], #root input[type="text"], #root input[type="email"], #root input[type="password"], #root select, #root textarea {
+  transition: border-color .3s, box-shadow .3s, background-color .3s;
+}
+#root input[type="number"]:focus, #root input[type="text"]:focus, #root input[type="email"]:focus, #root input[type="password"]:focus, #root select:focus, #root textarea:focus {
+  outline: none; border-color: var(--red) !important;
+  box-shadow: 0 0 0 3px rgba(200, 0, 27, .16), 0 0 20px rgba(200, 0, 27, .08);
+}
+#root input[type="checkbox"] { accent-color: var(--red); }
+
+/* ── Prévia: a página sobre a "mesa" com grade e brilho vermelho ──────────
+   Fundo PARADO de propósito: grade e brilho animados repintavam a área toda
+   a cada quadro (~90% da CPU num PC fraco, mesmo sem mexer em nada). */
+.canvas-host {
+  position: relative; isolation: isolate;
+  background-color: var(--bg) !important;
+  background-image: none !important;
+}
+.canvas-host::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+}
+[data-theme="light"] .canvas-host::before {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, .05) 1px, transparent 1px);
+}
+.canvas-host::after {
+  content: ''; position: absolute; left: 50%; top: 50%; z-index: -1; pointer-events: none;
+  width: min(70%, 720px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 0, 27, .2), transparent 65%);
+  transform: translate(-50%, -50%);
+}
+[data-theme="light"] .canvas-host::after { background: radial-gradient(circle, rgba(200, 0, 27, .1), transparent 65%); }
+#main-canvas {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 30px 70px -20px rgba(0, 0, 0, .8), 0 8px 20px rgba(0, 0, 0, .35) !important;
+  animation: dv-page .55s var(--expo) both;
+}
+[data-theme="light"] #main-canvas { box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 30px 60px -24px rgba(0, 0, 0, .35) !important; }
+@keyframes dv-page { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+.preview-toolbar { background: var(--glass) !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.zoom-btn { border-radius: 999px; transition: transform .35s var(--spring), color .25s, background .25s; }
+.zoom-btn:hover { transform: scale(1.12); color: var(--red-ink); }
+
+/* ── Miniaturas: sobem ao passar, a atual ganha anel vermelho ───────────── */
+@keyframes dv-thumb { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.ws-thumb { animation: dv-thumb .5s var(--expo) both; }
+.ws-thumb:nth-child(2) { animation-delay: .03s; } .ws-thumb:nth-child(3) { animation-delay: .06s; }
+.ws-thumb:nth-child(4) { animation-delay: .09s; } .ws-thumb:nth-child(5) { animation-delay: .12s; }
+.ws-thumb:nth-child(6) { animation-delay: .15s; } .ws-thumb:nth-child(n+7) { animation-delay: .18s; }
+.ws-thumb .thumb-frame { border-radius: 6px; transition: transform .4s var(--quart), border-color .25s, box-shadow .4s; }
+.ws-thumb:hover .thumb-frame { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0, 0, 0, .4); border-color: var(--line-h); }
+.ws-thumb.active .thumb-frame { border-color: var(--red) !important; box-shadow: 0 0 0 3px rgba(200, 0, 27, .2), 0 10px 30px rgba(200, 0, 27, .18) !important; }
+.ws-thumb.active .ws-pg-num { color: var(--red-ink); }
+
+/* ── Janelas: vidro e entrada com desfoque (blur-reveal do site) ────────── */
+.overlay { background: rgba(5, 5, 6, .62) !important; backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+@keyframes dv-modal { from { opacity: 0; transform: translateY(24px) scale(.95); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+.modal, .automations-modal {
+  border-radius: 18px !important; border-color: var(--line) !important;
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .04) inset !important;
+  animation: dv-modal .6s var(--expo) both !important;
+}
+
+/* ── Avisos: descem do topo com desfoque ───────────────────────────────── */
+.ws-error-toast, .ws-notice-toast {
+  border-radius: 999px !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .45);
+}
+
+/* ── Painel de download em 2º plano ─────────────────────────────────────── */
+.dl-job { border-radius: 14px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); animation: dv-rise .55s var(--expo) both; }
+
+/* ── Movimento reduzido: tudo parado, estados continuam visíveis ───────── */
+@media (prefers-reduced-motion: reduce) {
+  header .logo, header .header-right > *, .doc-tab, .panel-content > *, .ws-thumb,
+  #main-canvas, .modal, .automations-modal, .dl-job { animation: none !important; }
+}
+
+/* ── Celular: topo e abas cabendo na tela ───────────────────────────────
+   As regras de celular do App.css perdiam para regras gerais escritas depois
+   (gap 8px, botões 34px) e o seletor em grade 1fr 1fr igualava "Um clique" à
+   largura de "Ferramentas": o topo pedia ~427px e o "Entrar" sumia para fora.
+   Aqui vem por último, então vale. Nada é escondido. */
+@media (max-width: 480px) {
+  header { gap: 6px; padding: 0 8px; }
+  header .logo { flex-shrink: 0; }
+  .header-right { gap: 4px; min-width: 0; }
+  .header-right > * { flex-shrink: 0; }
+  .settings-btn, .theme-toggle { width: 28px; height: 28px; }
+  .auto-manage-btn { padding: 5px 7px; }
+  .mode-seg { padding: 2px !important; }
+  .mode-seg::before { top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); }
+  #root .mode-seg-btn { font-size: 10px; padding: 5px 5px; letter-spacing: 0; }
+  .mode-seg-lock { display: none; }   /* o cadeado volta no toque: abre o login */
+  .acct-login-btn { padding: 5px 9px; font-size: 11.5px; }
+  /* abas de ferramentas: deslizam para o lado em vez de alargar a página */
+  .tab-bar { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-bar .tab-btn { flex-shrink: 0; }
+}
+@media (max-width: 380px) {
+  header { padding: 0 6px; }
+  .header-right { gap: 3px; }
+  .logo-name { font-size: 15px; }
+  .settings-btn, .theme-toggle { width: 26px; height: 26px; }
+  #root .mode-seg-btn { font-size: 9.5px; padding: 5px 4px; }
+  .acct-login-btn { padding: 4px 7px; font-size: 11px; }
+}
+@media (max-width: 359px) {
+  .settings-btn { display: none !important; }   /* ajuda/modelos: também na aba Modelos */
+}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-ssr/
+.vercel/
+.env
+.env.*
+!.env.example
+*.local
+backend/supabase/.temp/
+*.log
+.DS_Store
+.vscode/
+.idea/

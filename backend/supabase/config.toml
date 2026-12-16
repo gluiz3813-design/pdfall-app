@@ -1,0 +1,15 @@
+project_id = "owmkbfauygzgwkakkbzw"
+
+# Todas as calculadoras de geometria exigem JWT (o frontend chama com a chave
+# anon do Supabase). Assim as funções não ficam abertas (evita abuso da cota).
+[functions.cut-stack]
+verify_jwt = true
+
+[functions.impose]
+verify_jwt = true
+
+[functions.step-repeat]
+verify_jwt = true
+
+[functions.booklet]
+verify_jwt = true

@@ -1,0 +1,52 @@
+/* Indicador de processamento — gesto da marca Dayall (traço + ponto). */
+.brand-loader {
+  --bl-ink: var(--lp-red, #E8101F);
+  --bl-track: color-mix(in srgb, currentColor 14%, transparent);
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  color: var(--text, #15171A);
+}
+.brand-loader svg { width: 96px; height: auto; overflow: visible; }
+.bl-sm svg { width: 64px; }
+.bl-lg svg { width: 132px; }
+.bl-light { color: #fff; --bl-ink: #fff; }
+
+.bl-track, .bl-stroke {
+  fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round;
+}
+.bl-track  { stroke: var(--bl-track); }
+.bl-stroke {
+  stroke: var(--bl-ink);
+  stroke-dasharray: 100; stroke-dashoffset: 100;
+  animation: bl-draw 1.6s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+.bl-dot {
+  fill: var(--bl-ink);
+  transform-box: fill-box; transform-origin: center;
+  animation: bl-dot 1.6s cubic-bezier(.16, 1, .3, 1) infinite;
+}
+.bl-msg {
+  margin: 0; max-width: 34ch; text-align: center;
+  font-size: 13.5px; line-height: 1.45; color: inherit; opacity: .78;
+}
+.bl-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@keyframes bl-draw {
+  0%   { stroke-dashoffset: 100; }
+  55%  { stroke-dashoffset: 0; }
+  80%  { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes bl-dot {
+  0%, 45% { transform: scale(0); }
+  60%     { transform: scale(1.25); }
+  70%, 85% { transform: scale(1); opacity: 1; }
+  100%    { transform: scale(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-stroke { animation: none; stroke-dashoffset: 0; }
+  .bl-dot    { animation: none; transform: none; }
+}
